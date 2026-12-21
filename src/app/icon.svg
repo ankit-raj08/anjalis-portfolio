@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#F4F5F0" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#111312" stroke-opacity="0.14" stroke-width="2" />
+  <!-- Hand-drawn editorial 'A' -->
+  <path
+    d="M19 46L31.5 16L44 46"
+    stroke="#111312"
+    stroke-width="4.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Expressive accent crossbar & ink dot -->
+  <path
+    d="M22 35.5C27.5 33.5 35.5 33.5 41.5 35"
+    stroke="#FF3B0A"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+  <circle cx="48" cy="18" r="3.5" fill="#FF3B0A" />
+</svg>
