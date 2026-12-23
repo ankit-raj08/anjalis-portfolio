@@ -8,6 +8,7 @@ const categories = portfolioData.workCategories;
 
 export function ProjectsSection() {
   const [activeIdx, setActiveIdx] = useState(0);
+  const [openMobileIdx, setOpenMobileIdx] = useState<number | null>(0);
   const categoryRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
@@ -49,7 +50,7 @@ export function ProjectsSection() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Sticky Heading + Category Index */}
           <div className="lg:col-span-3 lg:sticky lg:top-24 lg:self-start">
-            <div className="mb-8">
+            <div className="mb-4 lg:mb-8">
               <h2 className="whitespace-nowrap font-handwritten text-4xl font-bold tracking-wide text-foreground sm:text-5xl">
                 MY WORKS:
               </h2>
@@ -57,7 +58,7 @@ export function ProjectsSection() {
 
             <nav
               aria-label="Work Categories"
-              className="flex flex-col space-y-2"
+              className="hidden lg:flex lg:flex-col lg:space-y-2"
             >
               {categories.map((cat, idx) => {
                 const isActive = idx === activeIdx;
@@ -66,13 +67,18 @@ export function ProjectsSection() {
                     key={cat.id}
                     type="button"
                     onClick={() => scrollToCategory(idx)}
-                    className="group flex w-full cursor-pointer items-baseline justify-between py-1.5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    aria-current={isActive ? "true" : undefined}
+                    className={`group flex shrink-0 cursor-pointer items-baseline justify-between rounded-full border px-3.5 py-1.5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:w-full lg:rounded-none lg:border-0 lg:px-0 lg:py-1.5 ${
+                      isActive
+                        ? "border-accent/40 bg-accent/10 lg:bg-transparent"
+                        : "border-border/70 bg-surface/60 lg:bg-transparent"
+                    }`}
                   >
                     <span
-                      className={`font-handwritten text-2xl font-bold tracking-tight transition-colors sm:text-3xl ${
+                      className={`font-handwritten text-xl font-bold tracking-tight transition-colors sm:text-2xl lg:text-3xl ${
                         isActive
                           ? "text-accent"
-                          : "text-muted/60 group-hover:text-foreground"
+                          : "text-muted/80 group-hover:text-foreground lg:text-muted/60"
                       }`}
                     >
                       {cat.title}
@@ -84,18 +90,58 @@ export function ProjectsSection() {
           </div>
 
           {/* Right: Sequential Category Chapters */}
-          <div className="space-y-16 lg:col-span-9 lg:-mr-12 lg:space-y-24 xl:-mr-24">
-            {categories.map((cat, catIdx) => (
-              <div
-                key={cat.id}
-                ref={(el) => {
-                  categoryRefs.current[catIdx] = el;
-                }}
-                data-category-idx={catIdx}
-                className="scroll-mt-24"
-              >
-                {/* Category Cards */}
-                <div className="grid gap-5 sm:grid-cols-2">
+          <div className="space-y-4 lg:col-span-9 lg:-mr-12 lg:space-y-24 xl:-mr-24">
+            {categories.map((cat, catIdx) => {
+              const isMobileOpen = openMobileIdx === catIdx;
+              return (
+                <div
+                  key={cat.id}
+                  ref={(el) => {
+                    categoryRefs.current[catIdx] = el;
+                  }}
+                  data-category-idx={catIdx}
+                  className="scroll-mt-24"
+                >
+                  {/* Mobile Accordion Toggle */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (isMobileOpen) {
+                        setOpenMobileIdx(null);
+                      } else {
+                        setOpenMobileIdx(catIdx);
+                        requestAnimationFrame(() => {
+                          categoryRefs.current[catIdx]?.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                          });
+                        });
+                      }
+                    }}
+                    aria-expanded={isMobileOpen}
+                    className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-border/80 bg-surface/80 px-4 py-3 text-left transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:hidden"
+                  >
+                    <span
+                      className={`font-handwritten text-2xl font-bold tracking-tight ${
+                        isMobileOpen ? "text-accent" : "text-foreground"
+                      }`}
+                    >
+                      {cat.title}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-lg text-muted"
+                    >
+                      {isMobileOpen ? "−" : "+"}
+                    </span>
+                  </button>
+
+                  {/* Category Cards */}
+                  <div
+                    className={`${
+                      isMobileOpen ? "mt-4 grid" : "hidden"
+                    } gap-5 sm:grid-cols-2 lg:mt-0 lg:grid`}
+                  >
                   {cat.items.map((item, idx) => {
                     const isFeatured = idx === 0 && cat.items.length % 2 !== 0;
                     return (
@@ -141,9 +187,10 @@ export function ProjectsSection() {
                       </a>
                     );
                   })}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

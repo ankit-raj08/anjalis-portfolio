@@ -55,14 +55,14 @@ export function ExperienceSection() {
     <Section id="experience" className="overflow-x-clip">
       <div className="mx-auto max-w-5xl">
         {/* Header */}
-        <div className="mb-10 sm:mb-14">
+        <div className="mb-8 sm:mb-14">
           <h2 className="font-handwritten text-4xl font-bold tracking-wide text-foreground sm:text-5xl lg:text-6xl">
             THE JOURNEY:
           </h2>
         </div>
 
         {/* Two-Column Pinned Stacking Cards */}
-        <div className="relative space-y-8 pb-8 sm:space-y-12 sm:pb-12">
+        <div className="relative space-y-8 pb-0 sm:space-y-12 sm:pb-12">
           {experiences.map((exp, idx) => {
             const cardBg = noteTints[idx % noteTints.length];
             const scale = scales[idx] ?? 1;
@@ -73,12 +73,14 @@ export function ExperienceSection() {
                 ref={(el) => {
                   cardRefs.current[idx] = el;
                 }}
-                style={{
-                  top: `calc(5.5rem + ${idx * 1.25}rem)`,
-                  transform: `scale(${scale})`,
-                  transformOrigin: "center top",
-                }}
-                className={`sticky z-10 rounded-sm border border-border/80 ${cardBg} p-6 shadow-[0_18px_42px_rgba(17,19,18,0.1)] transition-transform duration-150 ease-out sm:p-9`}
+                style={
+                  {
+                    "--stack-offset": `${idx * 1.25}rem`,
+                    transform: `scale(${scale})`,
+                    transformOrigin: "center top",
+                  } as React.CSSProperties
+                }
+                className={`sticky top-[calc(8.5rem+var(--stack-offset))] z-10 rounded-sm border border-border/80 sm:top-[calc(5.5rem+var(--stack-offset))] ${cardBg} p-6 shadow-[0_18px_42px_rgba(17,19,18,0.1)] transition-transform duration-150 ease-out sm:p-9`}
               >
                 {/* Masking Tape */}
                 <div

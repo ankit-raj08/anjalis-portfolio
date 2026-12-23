@@ -51,7 +51,7 @@ export function HeroSection() {
   }, []);
 
   return (
-    <section className="relative flex min-h-[82vh] flex-col items-center justify-between overflow-hidden pb-10 pt-6 sm:min-h-[92vh] sm:pb-16 sm:pt-8">
+    <section className="relative flex min-h-[100svh] flex-col items-center justify-center gap-6 overflow-hidden pb-24 pt-10 sm:min-h-[92vh] sm:justify-between sm:gap-0 sm:pb-16 sm:pt-8">
       {/* The "Palimpsest" — layered rough-draft chalk & graphite background */}
       <svg
         aria-hidden="true"

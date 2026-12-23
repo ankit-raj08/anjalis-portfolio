@@ -63,7 +63,7 @@ export function ContactSection() {
               <div className="flex flex-col gap-3 md:col-span-5 md:items-end">
                 <a
                   href={`mailto:${portfolioData.email}`}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-foreground bg-foreground px-6 py-3 font-handwritten text-xl font-bold text-surface transition-all duration-200 hover:-rotate-1 hover:border-accent hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-accent bg-accent px-6 py-3 font-handwritten text-xl font-bold text-surface transition-all duration-200 hover:-rotate-1 sm:border-foreground sm:bg-foreground sm:hover:border-accent sm:hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:w-auto"
                 >
                   <span>Say hello</span>
                   <span aria-hidden="true">↗</span>
@@ -91,7 +91,7 @@ export function ContactSection() {
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-surface px-4 py-1.5 font-handwritten text-lg font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:-rotate-1 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-accent bg-surface px-4 py-1.5 font-handwritten text-lg font-semibold text-accent transition-all duration-200 hover:-translate-y-0.5 hover:-rotate-1 sm:border-border/80 sm:text-foreground sm:hover:border-accent sm:hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     <span>{social.label}</span>
                     <span aria-hidden="true" className="text-xs">↗</span>

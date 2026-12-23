@@ -11,7 +11,7 @@ export function AboutSection() {
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Big Bold Handwritten Title + Zoomed Polaroid */}
           <div className="lg:col-span-5">
-            <h2 className="font-handwritten text-4xl font-bold tracking-wide text-foreground sm:text-5xl lg:text-6xl">
+            <h2 className="text-center font-handwritten text-4xl font-bold tracking-wide text-foreground sm:text-5xl lg:text-left lg:text-6xl">
               ABOUT ME:
             </h2>
 
@@ -53,7 +53,7 @@ export function AboutSection() {
           </div>
 
           {/* Right Column: Larger Brief Intro + Minimal Details */}
-          <div className="space-y-8 lg:col-span-7 lg:pt-16">
+          <div className="space-y-8 text-center lg:col-span-7 lg:pt-16 lg:text-left">
             <p className="font-handwritten text-2xl leading-relaxed text-foreground/90 sm:text-3xl sm:leading-relaxed">
               {aboutDetails.bio}
             </p>

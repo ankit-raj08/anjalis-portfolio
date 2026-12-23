@@ -12,8 +12,8 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-background py-10 sm:py-12">
       <Container>
-        <div className="mx-auto max-w-4xl">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto max-w-4xl text-center sm:text-left">
+          <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <span className="font-handwritten text-2xl font-bold tracking-wide text-foreground sm:text-3xl">
                 {portfolioData.name}
@@ -23,7 +23,7 @@ export function Footer() {
               </p>
             </div>
 
-            <nav aria-label="Footer" className="flex flex-wrap items-center gap-4 sm:gap-7">
+            <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-4 sm:justify-end sm:gap-7">
               {footerLinks.map((link) => (
                 <a
                   key={link.href}
@@ -36,7 +36,7 @@ export function Footer() {
             </nav>
           </div>
 
-          <div className="mt-8 flex flex-col gap-3 border-t border-border/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col items-center gap-3 border-t border-border/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-mono text-xs text-muted">
               © 2026 {portfolioData.name}. All rights reserved.
             </p>
