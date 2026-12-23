@@ -39,7 +39,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${portfolioData.name} — ${portfolioData.role}`,
+  title: `${portfolioData.name} | ${portfolioData.role}`,
   description: portfolioData.intro,
 };
 
