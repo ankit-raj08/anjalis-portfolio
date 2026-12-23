@@ -8,7 +8,6 @@ const navItems = [
   { label: "About", id: "about" },
   { label: "Experience", id: "experience" },
   { label: "Work", id: "work" },
-  { label: "Contact", id: "contact" },
 ];
 
 export function Header() {
@@ -66,7 +65,7 @@ export function Header() {
           <a
             href="#contact"
             onClick={(e) => scrollToSection(e, "contact")}
-            className="hidden sm:inline-flex items-center gap-1 rounded-full border border-foreground/15 bg-background/70 px-3.5 py-1 font-handwritten text-lg font-semibold text-foreground transition-all duration-200 hover:-rotate-1 hover:border-accent hover:bg-accent hover:text-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex items-center gap-1 rounded-full border border-foreground/15 bg-background/70 px-3 py-1 font-handwritten text-base font-semibold text-foreground transition-all duration-200 hover:-rotate-1 hover:border-accent hover:bg-accent hover:text-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:px-3.5 sm:text-lg"
           >
             <span>Say hi</span>
             <span aria-hidden="true" className="text-sm">↗</span>
