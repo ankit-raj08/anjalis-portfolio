@@ -1,207 +1,261 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
 import { Text } from "@/components/ui/Typography";
 import { portfolioData } from "@/lib/data/portfolio";
 
 export function HeroSection() {
+  const [arcRy, setArcRy] = useState(1);
+  const [movedUp, setMovedUp] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) {
+      const id = requestAnimationFrame(() => {
+        setReducedMotion(true);
+        setArcRy(175);
+        setMovedUp(true);
+      });
+      return () => cancelAnimationFrame(id);
+    }
+
+    let rafId = 0;
+    const startDelay = 2000; // Stage 2 starts after center writing + brief pause
+    const duration = 1400;
+
+    const timer = window.setTimeout(() => {
+      setMovedUp(true);
+      const startTime = performance.now();
+
+      const animateBend = (now: number) => {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        // Cubic ease-out
+        const eased = 1 - Math.pow(1 - t, 3);
+        setArcRy(1 + eased * 174);
+        if (t < 1) {
+          rafId = requestAnimationFrame(animateBend);
+        }
+      };
+
+      rafId = requestAnimationFrame(animateBend);
+    }, startDelay);
+
+    return () => {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
-    <section className="relative flex min-h-[82vh] flex-col items-center justify-between overflow-hidden border-b border-border bg-background pb-10 pt-6 sm:min-h-[92vh] sm:pb-16 sm:pt-8">
-      {/* Full-canvas messy pencil-scribble background */}
+    <section className="relative flex min-h-[82vh] flex-col items-center justify-between overflow-hidden pb-10 pt-6 sm:min-h-[92vh] sm:pb-16 sm:pt-8">
+      {/* The "Palimpsest" — layered rough-draft chalk & graphite background */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 900"
         preserveAspectRatio="xMidYMid slice"
+        style={{
+          animation: reducedMotion ? "none" : "heroFadeIn 0.25s ease-out 1.7s both",
+          maskImage: "linear-gradient(to bottom, black 82%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, black 82%, transparent 100%)",
+        }}
         className="pointer-events-none absolute inset-0 h-full w-full"
         fill="none"
       >
-        {/* Messy pencil loops & squiggles (top-left) */}
-        <path
-          d="M45 90 C80 40, 120 130, 165 75 C200 35, 235 120, 280 80 C310 55, 340 105, 375 75"
-          stroke="#B8BCB2"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-        />
-        <path
-          d="M55 110 C95 85, 130 145, 180 100 C215 70, 250 135, 295 95"
-          stroke="#C8CCC2"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-        />
+        <defs>
+          {/* Chalk / graphite grain filter for tactile rough-draft strokes */}
+          <filter id="palimpsest-chalk" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.65"
+              numOctaves="3"
+              seed="7"
+              result="noise"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="noise"
+              scale="2.4"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
 
-        {/* Pencil cross-hatching (left edge) */}
-        <path
-          d="M35 280 L110 245 M45 298 L125 260 M50 318 L115 285 M40 260 L95 315 M65 248 L120 305"
-          stroke="#C5C9BF"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-        />
+          {/* Soft radial mask: keeps center portrait & headline clean, edges expressive */}
+          <radialGradient id="palimpsest-fade-grad" cx="50%" cy="48%" r="58%">
+            <stop offset="0%" stopColor="white" stopOpacity="0.18" />
+            <stop offset="42%" stopColor="white" stopOpacity="0.38" />
+            <stop offset="78%" stopColor="white" stopOpacity="0.88" />
+            <stop offset="100%" stopColor="white" stopOpacity="1" />
+          </radialGradient>
+          <mask id="palimpsest-center-fade">
+            <rect width="1440" height="900" fill="url(#palimpsest-fade-grad)" />
+          </mask>
+        </defs>
 
-        {/* Hand-drawn pen nib + messy underline (upper-left) */}
-        <path
-          d="M170 195 L200 250 L170 295 L140 250 Z"
-          stroke="#9CA29A"
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-        />
-        <line
-          x1="170"
-          y1="195"
-          x2="170"
-          y2="245"
-          stroke="#9CA29A"
-          strokeWidth="1.6"
-        />
-        <path
-          d="M120 315 Q170 305 225 318 Q165 325 130 322"
-          stroke="#B8BCB2"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-        />
+        <g mask="url(#palimpsest-center-fade)" filter="url(#palimpsest-chalk)">
+          {/* Layer 1: Sweeping palimpsest under-strokes & diagonal rhythm */}
+          <path
+            pathLength={1}
+            style={{ "--scribble-delay": "1.8s" } as React.CSSProperties}
+            className="hero-scribble-path"
+            d="M-40 680 C 260 540, 520 760, 860 440 C 1120 195, 1310 260, 1490 120"
+            stroke="#B6BBB0"
+            strokeOpacity="0.55"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+          <path
+            pathLength={1}
+            style={{ "--scribble-delay": "1.9s" } as React.CSSProperties}
+            className="hero-scribble-path"
+            d="M-30 220 C 280 340, 540 110, 880 320 C 1140 480, 1290 420, 1480 560"
+            stroke="#C5C9BF"
+            strokeOpacity="0.5"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          <path
+            pathLength={1}
+            style={{ "--scribble-delay": "1.95s" } as React.CSSProperties}
+            className="hero-scribble-path"
+            d="M60 860 Q 420 620 780 790 T 1410 640"
+            stroke="#B6BBB0"
+            strokeOpacity="0.4"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
 
-        {/* Messy spiral & arrow (mid-left) */}
-        <path
-          d="M130 470 C165 445, 200 485, 175 515 C145 540, 105 510, 120 475 C135 440, 195 435, 215 475"
-          stroke="#B2B7AD"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M235 465 Q300 430 355 460"
-          stroke="#B8BCB2"
-          strokeWidth="1.4"
-          strokeDasharray="6 6"
-          strokeLinecap="round"
-        />
+          {/* Layer 2: Loose chalk cross-hatching & margin bracket (left) */}
+          <path
+            pathLength={1}
+            style={{ "--scribble-delay": "2.0s" } as React.CSSProperties}
+            className="hero-scribble-path"
+            d="M45 160 L155 120 M55 182 L170 138 M42 204 L145 164"
+            stroke="#A5ABA0"
+            strokeOpacity="0.45"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+          />
+          {/* Writer's margin bracket (left) */}
+          <path
+            pathLength={1}
+            style={{ "--scribble-delay": "2.15s" } as React.CSSProperties}
+            className="hero-scribble-path"
+            d="M115 535 C 95 535, 95 565, 82 580 C 95 595, 95 625, 115 625"
+            stroke="#5A615B"
+            strokeOpacity="0.4"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
 
-        {/* Big editorial quote + speech bubble (bottom-left) */}
-        <text
-          x="70"
-          y="720"
-          fill="#C8CCC2"
-          fontSize="110"
-          fontWeight="700"
-          fontFamily="serif"
-        >
-          “
-        </text>
-        <path
-          d="M165 650 H275 A14 14 0 0 1 289 664 V725 A14 14 0 0 1 275 739 H215 L188 770 V739 H165 A14 14 0 0 1 151 725 V664 A14 14 0 0 1 165 650 Z"
-          stroke="#B2B7AD"
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M175 685 H260 M175 705 H235"
-          stroke="#C5C9BF"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
+          {/* Layer 3: Loose chalk cross-hatching & sweeping loop (right) */}
+          <path
+            pathLength={1}
+            style={{ "--scribble-delay": "2.02s" } as React.CSSProperties}
+            className="hero-scribble-path"
+            d="M1195 125 L1325 90 M1210 147 L1345 109"
+            stroke="#A5ABA0"
+            strokeOpacity="0.45"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+          />
+          <path
+            pathLength={1}
+            style={{ "--scribble-delay": "2.12s" } as React.CSSProperties}
+            className="hero-scribble-path"
+            d="M1140 410 C 1205 370, 1280 430, 1240 470 C 1205 500, 1160 455, 1200 425 C 1235 398, 1300 412, 1345 442"
+            stroke="#9CA29A"
+            strokeOpacity="0.45"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
 
-        {/* Messy zig-zag pencil scribble (bottom-left) */}
-        <path
-          d="M45 820 L75 795 L95 830 L125 795 L145 830 L175 800 L195 825"
-          stroke="#B8BCB2"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+          {/* Layer 4: Minimal red-chalk editorial accents (#FF3B0A) */}
+          <path
+            pathLength={1}
+            style={{ "--scribble-delay": "2.25s" } as React.CSSProperties}
+            className="hero-scribble-path"
+            d="M1085 210 L1105 188 L1125 210"
+            stroke="#FF3B0A"
+            strokeOpacity="0.3"
+            strokeWidth="1.7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            pathLength={1}
+            style={{ "--scribble-delay": "2.3s" } as React.CSSProperties}
+            className="hero-scribble-path"
+            d="M1070 740 L1086 758 L1118 718"
+            stroke="#5A615B"
+            strokeOpacity="0.38"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
 
-        {/* Top-right wireframe editorial card + messy scribbles */}
-        <rect
-          x="1080"
-          y="85"
-          width="250"
-          height="145"
-          rx="14"
-          stroke="#B8BCB2"
-          strokeWidth="1.5"
-        />
-        <circle cx="1108" cy="112" r="4" fill="#B8BCB2" />
-        <circle cx="1124" cy="112" r="4" fill="#B8BCB2" />
-        <circle cx="1140" cy="112" r="4" fill="#B8BCB2" />
-        <path
-          d="M1105 148 H1295 M1105 172 H1250 M1105 196 H1210"
-          stroke="#C5C9BF"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-        {/* Sparkle */}
-        <path
-          d="M1235 45 L1242 62 L1260 68 L1242 74 L1235 92 L1228 74 L1210 68 L1228 62 Z"
-          stroke="#9CA29A"
-          strokeWidth="1.4"
-        />
-
-        {/* Right-side scribbled #, @, and paper plane */}
-        <text
-          x="1120"
-          y="355"
-          fill="#C2C6BC"
-          fontSize="54"
-          fontWeight="600"
-          fontFamily="monospace"
-        >
-          #
-        </text>
-        <text
-          x="1275"
-          y="420"
-          fill="#C2C6BC"
-          fontSize="44"
-          fontWeight="600"
-          fontFamily="monospace"
-        >
-          @
-        </text>
-        <path
-          d="M1085 470 L1185 435 L1135 535 L1120 495 Z"
-          stroke="#9CA29A"
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M995 515 Q1040 495 1075 480"
-          stroke="#B8BCB2"
-          strokeWidth="1.5"
-          strokeDasharray="5 5"
-          strokeLinecap="round"
-        />
-
-        {/* Right-bottom engagement sparkline & messy loops */}
-        <path
-          d="M1110 685 L1165 645 L1215 670 L1275 605 L1340 630"
-          stroke="#9CA29A"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="1275" cy="605" r="5" fill="#FF3B0A" fillOpacity="0.75" />
-        <path
-          d="M1090 780 C1130 745, 1170 810, 1215 770 C1255 735, 1295 805, 1345 770"
-          stroke="#B8BCB2"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M1150 825 L1310 815 M1165 838 L1290 830"
-          stroke="#C5C9BF"
-          strokeWidth="1.3"
-          strokeLinecap="round"
-        />
+          {/* Layer 5: Minimal handwritten margin notes */}
+          <text
+            x="120"
+            y="102"
+            fill="#5A615B"
+            fillOpacity="0.3"
+            fontSize="23"
+            fontFamily="var(--font-handwritten), cursive"
+            transform="rotate(-5 120 102)"
+          >
+            draft 02
+          </text>
+          <text
+            x="126"
+            y="590"
+            fill="#5A615B"
+            fillOpacity="0.3"
+            fontSize="22"
+            fontFamily="var(--font-handwritten), cursive"
+            transform="rotate(3 126 590)"
+          >
+            keep this
+          </text>
+          <text
+            x="1165"
+            y="375"
+            fill="#5A615B"
+            fillOpacity="0.3"
+            fontSize="22"
+            fontFamily="var(--font-handwritten), cursive"
+            transform="rotate(-5 1165 375)"
+          >
+            rough idea
+          </text>
+        </g>
       </svg>
 
       {/* Middle (moved up): Bigger centered avatar with "Hey, it's Anjali." curved around it */}
-      <div className="relative z-10 mx-auto w-full max-w-md px-4 sm:max-w-lg lg:max-w-xl">
-        {/* Large, stretched hand-drawn text hugging the avatar's upper contour */}
+      <div className="relative z-10 mx-auto w-full max-w-md px-4 mix-blend-multiply sm:max-w-lg lg:max-w-xl">
+        {/* Large, stretched hand-drawn text: writes in center, then rises & bends onto the avatar's upper contour */}
         <svg
           aria-label="Hey, it's Anjali."
-          viewBox="0 0 500 220"
-          className="pointer-events-none absolute left-0 right-0 top-8 z-20 w-full overflow-visible sm:top-10"
+          viewBox="0 0 500 250"
+          style={{
+            transform: movedUp ? "translateY(0)" : "translateY(120px)",
+            transition: reducedMotion
+              ? "none"
+              : "transform 1.4s cubic-bezier(0.22, 1, 0.36, 1)",
+            animation: reducedMotion
+              ? "none"
+              : "heroWriteIn 1.2s ease-out 0.4s both",
+          }}
+          className="pointer-events-none absolute left-0 right-0 top-6 z-20 w-full overflow-visible sm:top-8"
         >
           <defs>
             <path
               id="avatar-arc"
-              d="M 20,210 A 230,175 0 0,1 480,210"
+              d={`M 20,210 A 230,${arcRy.toFixed(1)} 0 0,1 480,210`}
               fill="none"
             />
           </defs>
@@ -215,21 +269,35 @@ export function HeroSection() {
           </text>
         </svg>
 
-        <div className="relative aspect-[4/5] w-full">
+        <div
+          style={{
+            animation: reducedMotion
+              ? "none"
+              : "heroAvatarDraw 1.5s cubic-bezier(0.22, 1, 0.36, 1) 2.35s both",
+          }}
+          className="relative mt-10 aspect-[4/5] w-full mix-blend-multiply sm:mt-12"
+        >
           <Image
             src="/images/hero-anjali-illustration.jpg"
             alt={`${portfolioData.name} — ${portfolioData.role}`}
             fill
             priority
             sizes="(max-width: 768px) 90vw, 576px"
-            className="object-contain mix-blend-multiply"
+            className="object-contain"
           />
         </div>
       </div>
 
       {/* Bottom: Larger, bolder minimal tagline + 3 roles */}
       <Container className="relative z-10 mt-2 text-center">
-        <div className="mx-auto max-w-3xl space-y-3">
+        <div
+          style={{
+            animation: reducedMotion
+              ? "none"
+              : "heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 3.6s both",
+          }}
+          className="mx-auto max-w-3xl space-y-3"
+        >
           <p className="font-[family-name:var(--font-jakarta)] text-xl font-extrabold tracking-tight leading-tight text-foreground sm:text-3xl md:text-4xl">
             Crafting SEO-driven web copy, brand stories, and social campaigns.
           </p>

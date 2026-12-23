@@ -16,7 +16,7 @@ const skillNodes: SkillNode[] = [
   {
     title: "Content Writing",
     detail: "Blogs · Editorial · Long-form",
-    desktopPos: "md:left-[3%] md:top-[6%]",
+    desktopPos: "md:left-[6%] md:top-[8%]",
     tilt: "-rotate-2",
     delayMs: 120,
     icon: (
@@ -34,31 +34,11 @@ const skillNodes: SkillNode[] = [
     ),
   },
   {
-    title: "SEO Strategy",
-    detail: "Keywords · On-page · Audits",
-    desktopPos: "md:right-[3%] md:top-[7%]",
-    tilt: "rotate-2",
-    delayMs: 200,
-    icon: (
-      <svg viewBox="0 0 32 32" fill="none" className="h-8 w-8 shrink-0">
-        <path
-          d="M5 24L12 17L17 20L26 9M26 9H20.5M26 9V14.5"
-          stroke="#111312"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="12" cy="17" r="2" fill="#5A615B" />
-        <circle cx="17" cy="20" r="2" fill="#5A615B" />
-      </svg>
-    ),
-  },
-  {
     title: "Brand Copy",
     detail: "Headlines · Tone · Messaging",
-    desktopPos: "md:left-[1%] md:top-[42%]",
-    tilt: "rotate-1",
-    delayMs: 280,
+    desktopPos: "md:right-[6%] md:top-[8%]",
+    tilt: "rotate-2",
+    delayMs: 200,
     icon: (
       <svg viewBox="0 0 32 32" fill="none" className="h-8 w-8 shrink-0">
         <path
@@ -81,7 +61,7 @@ const skillNodes: SkillNode[] = [
   {
     title: "Social Media",
     detail: "Hooks · Campaigns · Calendars",
-    desktopPos: "md:right-[1%] md:top-[43%]",
+    desktopPos: "md:right-[2%] md:top-[44%]",
     tilt: "-rotate-1",
     delayMs: 360,
     icon: (
@@ -109,9 +89,9 @@ const skillNodes: SkillNode[] = [
   {
     title: "Research",
     detail: "Audience · Trends · Insights",
-    desktopPos: "md:left-[5%] md:bottom-[6%]",
-    tilt: "-rotate-2",
-    delayMs: 440,
+    desktopPos: "md:left-[2%] md:top-[44%]",
+    tilt: "rotate-1",
+    delayMs: 280,
     icon: (
       <svg viewBox="0 0 32 32" fill="none" className="h-8 w-8 shrink-0">
         <circle
@@ -135,9 +115,9 @@ const skillNodes: SkillNode[] = [
   {
     title: "CMS & Publishing",
     detail: "Formatting · Workflows · QA",
-    desktopPos: "md:right-[4%] md:bottom-[6%]",
-    tilt: "rotate-2",
-    delayMs: 520,
+    desktopPos: "md:left-1/2 md:-translate-x-1/2 md:bottom-[6%]",
+    tilt: "rotate-1",
+    delayMs: 440,
     icon: (
       <svg viewBox="0 0 32 32" fill="none" className="h-8 w-8 shrink-0">
         <path
@@ -234,17 +214,9 @@ export function SkillsSection() {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          {/* Center to Bottom-Left */}
+          {/* Center to Bottom-Center */}
           <path
-            d="M 460 385 C 420 475, 380 520, 335 540 M 335 540 L 346 527 M 335 540 L 350 545"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          {/* Center to Bottom-Right */}
-          <path
-            d="M 640 385 C 680 475, 720 520, 765 540 M 765 540 L 754 527 M 765 540 L 750 545"
+            d="M 550 395 C 550 455, 550 495, 550 535 M 550 535 L 542 522 M 550 535 L 558 522"
             stroke="currentColor"
             strokeWidth="2"
             strokeLinecap="round"

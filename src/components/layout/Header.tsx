@@ -11,11 +11,11 @@ const navItems = [
 
 export function Header() {
   return (
-    <header className="sticky top-4 z-40 pointer-events-none">
+    <header className="hero-nav-entrance sticky top-4 z-40 pointer-events-none">
       <Container>
         <div className="pointer-events-auto mx-auto flex h-12 max-w-3xl items-center justify-between rounded-full border border-border/80 bg-surface/80 px-3.5 shadow-[0_8px_30px_rgb(17,19,18,0.06)] backdrop-blur-md transition-all sm:h-14 sm:px-5">
           <Link
-            href="/"
+            href="#hero"
             className="group flex shrink-0 items-center rounded-full px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <span className="font-handwritten text-xl font-bold tracking-wide text-foreground sm:text-2xl">

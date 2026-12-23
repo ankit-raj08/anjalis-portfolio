@@ -11,7 +11,7 @@ export function Section({ id, children, className = "" }: SectionProps) {
   return (
     <section
       id={id}
-      className={`py-14 sm:py-20 md:py-28 border-t border-border first:border-t-0 ${className}`}
+      className={`py-14 sm:py-20 md:py-28 ${className}`}
     >
       <Container>{children}</Container>
     </section>

@@ -3,8 +3,8 @@ import {
   Caveat,
   Geist,
   Geist_Mono,
+  Instrument_Serif,
   Plus_Jakarta_Sans,
-  Syne,
 } from "next/font/google";
 import "./globals.css";
 import { portfolioData } from "@/lib/data/portfolio";
@@ -15,10 +15,11 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["500", "600", "700", "800"],
 });
 
-const syne = Syne({
-  variable: "--font-syne",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["400"],
+  style: ["normal", "italic"],
 });
 
 const caveat = Caveat({
@@ -50,7 +51,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${caveat.variable} ${plusJakarta.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${instrumentSerif.variable} ${caveat.variable} ${plusJakarta.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}

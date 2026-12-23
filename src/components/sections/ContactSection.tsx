@@ -20,13 +20,10 @@ export function ContactSection() {
   return (
     <Section id="contact" className="overflow-hidden">
       <div className="mx-auto max-w-4xl">
-        <div className="mb-8 flex flex-col gap-2 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-8 sm:mb-10">
           <h2 className="font-handwritten text-4xl font-bold tracking-wide text-foreground sm:text-5xl lg:text-6xl">
             CONNECT WITH ME:
           </h2>
-          <span className="font-handwritten text-lg text-muted sm:text-2xl">
-            let&apos;s start a conversation ↗
-          </span>
         </div>
 
         {/* Tactile Editorial Postcard */}
@@ -51,13 +48,13 @@ export function ContactSection() {
 
             <div className="grid gap-8 md:grid-cols-12 md:items-center">
               <div className="md:col-span-7">
-                <span className="font-mono text-xs uppercase tracking-widest text-accent">
+                <span className="font-mono text-xs uppercase tracking-widest text-accent sm:text-sm">
                   Open for collaborations
                 </span>
-                <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                <h3 className="mt-3 font-display text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
                   Let&apos;s turn ideas into stories people remember.
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-muted">
+                <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">
                   Available for content strategy, brand copywriting, and creative
                   marketing collaborations.
                 </p>
@@ -75,7 +72,7 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex w-full max-w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-border bg-surface px-4 py-2 font-mono text-xs text-muted transition-all duration-200 hover:border-foreground/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:px-5 md:w-auto"
+                  className="inline-flex w-full max-w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-border bg-surface px-4 py-2 font-mono text-xs text-muted transition-all duration-200 hover:border-foreground/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:px-5 sm:text-sm md:w-auto"
                 >
                   <span className="truncate">{copied ? "Copied to clipboard!" : portfolioData.email}</span>
                 </button>
