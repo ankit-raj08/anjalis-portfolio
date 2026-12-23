@@ -38,9 +38,51 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://anjali-dhull-portfolio.vercel.app";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: `${portfolioData.name} | ${portfolioData.role}`,
   description: portfolioData.intro,
+  keywords: [
+    portfolioData.name,
+    "Content Writer",
+    "SEO Content Writer",
+    "Copywriter",
+    "Social Media Content",
+    "Brand Storytelling",
+    "Scriptwriter",
+    "Portfolio",
+  ],
+  authors: [{ name: portfolioData.name, url: siteUrl }],
+  creator: portfolioData.name,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    title: `${portfolioData.name} | ${portfolioData.role}`,
+    description: portfolioData.intro,
+    siteName: `${portfolioData.name} Portfolio`,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${portfolioData.name} | ${portfolioData.role}`,
+    description: portfolioData.intro,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default function RootLayout({
